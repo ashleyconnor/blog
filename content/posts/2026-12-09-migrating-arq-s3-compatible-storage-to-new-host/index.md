@@ -1,13 +1,12 @@
 ---
 title: Migrating Arq S3-Compatible Storage to new host
 date: "2026-12-09T18:08:51-08:00"
+interactive: false
 tags:
   - arq
   - backup
   - tools
 ---
-
-import Callout from "@ac/ui/components/Callout.astro";
 
 I use [Arq 7](https://www.arqbackup.com/) to backup files on my laptop to various destinations. One of those locations is [Garage](https://garagehq.deuxfleurs.fr/) which is a S3 compatible object store hosted on my Synology NAS (I do this because Synology support for TimeMachine is horrifically bad).
 
@@ -74,10 +73,9 @@ WHERE active = 1;
 ╰────┴────────┴────────┴─────────────────────┴──────┴─────────╯
 ```
 
-<Callout type="warning">
-  At this point it would be good to take a backup of the database before we
-  modify it.
-</Callout>
+> [!WARNING]
+> At this point it would be good to take a backup of the database before we
+> modify it.
 
 ```shell
 sudo cp -p "/Library/Application Support/ArqAgent/server.db" $HOME/server.db.before-hostname-change
