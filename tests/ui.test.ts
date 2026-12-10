@@ -82,6 +82,25 @@ describe('figure', () => {
   });
 });
 
+describe('Markdown callout and figure', () => {
+  it('renders > [!TIP] as the same callout the component makes', () => {
+    const html = page(dist, BASIC);
+    const callout = html.match(/<div[^>]*data-callout="tip"[^>]*>/)?.[0] ?? '';
+    expect(callout).toContain('role="note"');
+    expect(callout).toContain('aria-label="Tip"');
+    expect(html).toMatch(/data-callout="tip"[\s\S]*?A Markdown callout with <code>inline code<\/code>/);
+    expect(html).not.toContain('[!TIP]');
+  });
+
+  it('renders a titled image as a captioned figure with the optimised image', () => {
+    const html = page(dist, BASIC);
+    const figure = html.match(/<figure[^>]*>[\s\S]*?<\/figure>/)?.[0] ?? '';
+    expect(figure).toContain('Figure 1 — A Markdown figure</figcaption>');
+    expect(figure).toMatch(/<img[^>]*src="\/_astro\//);
+    expect(figure).toContain('alt="A diagram from the advanced post"');
+  });
+});
+
 describe('callout', () => {
   it('renders its type and content', () => {
     const html = page(dist, ADVANCED);

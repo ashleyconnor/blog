@@ -19,6 +19,11 @@ Most of the time `asyncio.run` is fine. But inside a library you do not own the 
 
 > A short quotation to check blockquote colours.
 
+> [!TIP]
+> A Markdown callout with `inline code`.
+
+![A diagram from the advanced post](./advanced-post/diagram.png "Figure 1 — A Markdown figure")
+
 ## What I tried
 
 ```py title="example.py"

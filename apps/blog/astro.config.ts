@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { sitemapFilter } from '@ac/content/sitemap';
 import { fonts } from '@ac/ui/fonts';
 import { ecConfig } from '@ac/ui/expressive-code';
+import { callouts, figures } from '@ac/ui/markdown-plugins';
+import { satteri } from '@astrojs/markdown-satteri';
 import expressiveCode from 'astro-expressive-code';
 
 const site = 'https://www.ashleyconnor.co.uk';
@@ -27,5 +29,7 @@ export default defineConfig({
   // Expressive Code must come before MDX so it sees the Markdown pipeline first.
   // The sitemap leaves out pages that are built but must not be listed (unlisted, drafts, empty tags).
   integrations: [expressiveCode(ecConfig), mdx(), sitemap({ filter: sitemapFilter(site) })],
+  // GitHub-style `> [!NOTE]` callouts and titled-image figures in plain Markdown posts.
+  markdown: { processor: satteri({ mdastPlugins: [callouts, figures] }) },
   vite: { plugins: [tailwindcss()] },
 });
