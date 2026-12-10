@@ -7,6 +7,7 @@
     "./styles/global.css": "./src/styles/global.css",
     "./fonts": "./src/fonts.ts",
     "./expressive-code": "./src/expressive-code.ts",
+    "./remark-callouts": "./src/remark-callouts.ts",
     "./components/*": "./src/components/*"
   },
   "dependencies": {
