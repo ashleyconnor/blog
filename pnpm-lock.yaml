@@ -207,6 +207,9 @@ importers:
       '@ac/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@astrojs/markdown-satteri':
+        specifier: 0.4.7
+        version: 0.4.7
       '@astrojs/mdx':
         specifier: 8.1.1
         version: 8.1.1(@astrojs/markdown-satteri@0.4.7)(astro@7.4.7(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -312,6 +315,9 @@ importers:
       photoswipe:
         specifier: 5.4.4
         version: 5.4.4
+      satteri:
+        specifier: 0.11.7
+        version: 0.11.7
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3

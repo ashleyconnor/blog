@@ -47,7 +47,7 @@ header of `scripts/new.ts` lists every flag.
   an MDX folder with `components/` and `data/` beside `index.mdx`. A plain post already has
   callouts (`> [!NOTE]`, `[!TIP]`, `[!WARNING]`) and captioned figures (an image alone in its
   paragraph, with a title: `![alt](./a.png "Caption")`; `alt|wide` breaks out of the column).
-  See `packages/ui/src/remark-callouts.ts`.
+  See `packages/ui/src/markdown-plugins.ts`.
 - **Tags**: any tag works. Front matter can say `tags: [python, Machine Learning]`; the tag pages
   are built from every tag the entries use. A tag's slug is its lowercase kebab case
   (`machine-learning`) and its name is the text as written. `content/tags.yml` is optional and only

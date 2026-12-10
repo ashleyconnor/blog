@@ -7,7 +7,7 @@
     "./styles/global.css": "./src/styles/global.css",
     "./fonts": "./src/fonts.ts",
     "./expressive-code": "./src/expressive-code.ts",
-    "./remark-callouts": "./src/remark-callouts.ts",
+    "./markdown-plugins": "./src/markdown-plugins.ts",
     "./components/*": "./src/components/*"
   },
   "dependencies": {
@@ -16,6 +16,7 @@
     "astro": "7.4.7",
     "astro-expressive-code": "0.44.3",
     "photoswipe": "5.4.4",
+    "satteri": "0.11.7",
     "tailwindcss": "4.3.3"
   }
 }
