@@ -53,7 +53,7 @@ CREATE TABLE storage_locations (
 
 ```
 
-Despite this schema we find the configuration we want to change in column named `json`.
+Despite this schema we find the configuration we want to change in a column named `json`.
 
 ```shell
 sqlite3 -readonly -box -header server.db "
@@ -83,7 +83,7 @@ WHERE active = 1;
 sudo cp -p "/Library/Application Support/ArqAgent/server.db" $HOME/server.db.before-hostname-change
 ```
 
-We are now ready to modify the entry using the ID from the table result above (9):
+We are now ready to modify the entry using the ID from the table result above (id=9):
 
 ```shell
 $ sudo sqlite3 "/Library/Application Support/ArqAgent/server.db"
@@ -102,7 +102,7 @@ SQLite-3.54 server.db-> UPDATE storage_locations
 
 We can use the SELECT SQL statement from before to check our update has been applied and then run `.quit` to exit.
 
-Fianlly we can restart the agent to pickup the changes:
+Finally, we can restart the agent to pickup the changes:
 
 ```shell
 sudo launchctl bootstrap system /Library/LaunchDaemons/com.haystacksoftware.arqagent.plist
