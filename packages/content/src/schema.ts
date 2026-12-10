@@ -28,6 +28,8 @@ const frontMatter = {
   unlisted: z.boolean().default(false),
   updated: dateInput.optional(),
   legacyUrls: z.array(z.string()).optional(),
+  // Overrides the "Interactive" label on a post, which otherwise follows the file (`index.mdx` or not).
+  interactive: z.boolean().optional(),
 };
 
 export const postSchema = z.strictObject(frontMatter);

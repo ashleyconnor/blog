@@ -39,7 +39,7 @@ function common({ id, data }: Entry) {
   };
 }
 
-/** An advanced post is a folder with an `index.mdx` (plus its components and data). */
+/** An advanced post is a folder with an `index.mdx` (plus its components and data); `interactive:` in the front matter overrides that. */
 const ADVANCED = /(?:^|[\\/])index\.mdx$/;
 
 export function postItem(entry: Entry): StreamItem {
@@ -47,7 +47,7 @@ export function postItem(entry: Entry): StreamItem {
     type: 'post',
     ...common(entry),
     href: postPath(entry),
-    advanced: ADVANCED.test(entry.filePath ?? ''),
+    advanced: entry.data.interactive ?? ADVANCED.test(entry.filePath ?? ''),
     minutes: readingMinutes(entry.body ?? ''),
   };
 }

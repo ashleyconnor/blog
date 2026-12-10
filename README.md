@@ -48,6 +48,8 @@ header of `scripts/new.ts` lists every flag.
   callouts (`> [!NOTE]`, `[!TIP]`, `[!WARNING]`) and captioned figures (an image alone in its
   paragraph, with a title: `![alt](./a.png "Caption")`; `alt|wide` breaks out of the column).
   See `packages/ui/src/markdown-plugins.ts`.
+- **Interactive label**: a post shows "Interactive" when it is an `index.mdx`. Set `interactive: true` or
+  `interactive: false` in the front matter to override that.
 - **Tags**: any tag works. Front matter can say `tags: [python, Machine Learning]`; the tag pages
   are built from every tag the entries use. A tag's slug is its lowercase kebab case
   (`machine-learning`) and its name is the text as written. `content/tags.yml` is optional and only

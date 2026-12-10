@@ -78,6 +78,13 @@ describe('postItem', () => {
     expect(postItem({ id: 'x', data: data() }).advanced).toBe(false);
   });
 
+  it('lets `interactive:` in the front matter override the file name', () => {
+    const at = (filePath: string, interactive: boolean) =>
+      postItem({ id: 'x', filePath, body: '', data: { ...data(), interactive } }).advanced;
+    expect(at('content/posts/folder-post/index.md', true)).toBe(true);
+    expect(at('content/posts/folder-post/index.mdx', false)).toBe(false);
+  });
+
   it('keeps draft and unlisted flags', () => {
     const item = postItem({ id: 'x', data: data({ draft: true, unlisted: true }) });
     expect(item).toMatchObject({ draft: true, unlisted: true });
